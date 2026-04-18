@@ -70,6 +70,44 @@ const cart = {
                 btn.textContent = `购物车 (${totalCount})`;
             }
         });
+    },
+
+    addItems(items) {
+        if (!items || !Array.isArray(items) || items.length === 0) {
+            return { added: 0, merged: 0, items: [] };
+        }
+
+        const addedItems = [];
+        let addedCount = 0;
+        let mergedCount = 0;
+
+        items.forEach(item => {
+            const existing = this.items.find(i => i.name === item.name);
+            if (existing) {
+                existing.quantity = (existing.quantity || 0) + (item.quantity || 1);
+                mergedCount++;
+                addedItems.push({ name: item.name, quantity: item.quantity || 1, isNew: false });
+            } else {
+                const newItem = {
+                    name: item.name,
+                    price: item.price,
+                    priceValue: item.priceValue || parseInt(item.price.replace(/[^\d]/g, '')),
+                    quantity: item.quantity || 1
+                };
+                this.items.push(newItem);
+                addedCount++;
+                addedItems.push({ name: item.name, quantity: item.quantity || 1, isNew: true });
+            }
+        });
+
+        this.save();
+        this.updateUI();
+
+        return {
+            added: addedCount,
+            merged: mergedCount,
+            items: addedItems
+        };
     }
 };
 
@@ -677,6 +715,31 @@ function logout() {
     auth.logout();
 }
 
+function reorderFromOrder(order) {
+    if (!order || !order.items || order.items.length === 0) {
+        showToast('订单数据异常，无法再次购买', 'warning');
+        return;
+    }
+
+    const result = cart.addItems(order.items);
+
+    if (result.added === 0 && result.merged === 0) {
+        showToast('没有可添加的商品', 'warning');
+        return;
+    }
+
+    let message = '';
+    if (result.added > 0 && result.merged > 0) {
+        message = `已添加 ${result.added} 件新商品，合并 ${result.merged} 件已有商品到购物车`;
+    } else if (result.added > 0) {
+        message = `已添加 ${result.added} 件商品到购物车`;
+    } else {
+        message = `已合并 ${result.merged} 件商品到购物车（数量已累加）`;
+    }
+
+    showToast(message, 'success');
+}
+
 /* --- Profile & Data Logic --- */
 function renderProfilePage() {
     if (!auth.user) {
@@ -693,7 +756,7 @@ function renderProfilePage() {
     const orderList = document.getElementById('orders-list');
 
     if (orders.length > 0) {
-        orderList.innerHTML = orders.map(order => `
+        orderList.innerHTML = orders.map((order, index) => `
             <div class="order-item">
                 <div class="order-header">
                     <span>ID: ${order.id}</span>
@@ -703,11 +766,23 @@ function renderProfilePage() {
                 <div class="order-products">
                     ${order.items.map(i => `${i.name} x${i.quantity}`).join('<br>')}
                 </div>
-                <div style="text-align: right; margin-top: 10px; color: var(--primary);">
-                    总额: ¥ ${order.total.toLocaleString()}
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                    <button class="btn btn-secondary reorder-btn" data-order-index="${index}" style="padding: 8px 16px; font-size: 0.9rem;">
+                        再次购买
+                    </button>
+                    <span style="color: var(--primary); font-weight: bold;">
+                        总额: ¥ ${order.total.toLocaleString()}
+                    </span>
                 </div>
             </div>
         `).join('');
+
+        orderList.querySelectorAll('.reorder-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const orderIndex = parseInt(e.target.dataset.orderIndex);
+                reorderFromOrder(orders[orderIndex]);
+            });
+        });
     }
 
     // Load Address
