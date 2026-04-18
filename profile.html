@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户中心 | 星云科技</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .profile-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: var(--spacing-lg);
+            min-height: 70vh;
+        }
+
+        .profile-sidebar {
+            background: var(--bg-panel);
+            backdrop-filter: blur(5px);
+            padding: var(--spacing-md);
+            border: var(--glass-border);
+            height: fit-content;
+        }
+
+        .user-card {
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: var(--spacing-md);
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: black;
+            font-weight: bold;
+        }
+
+        .user-name {
+            color: white;
+            margin-bottom: 5px;
+            font-family: var(--font-heading);
+        }
+
+        .user-role {
+            color: var(--secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .profile-nav button {
+            display: block;
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            padding: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: var(--font-body);
+        }
+
+        .profile-nav button:hover,
+        .profile-nav button.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 2px solid var(--primary);
+        }
+
+        .profile-content {
+            background: var(--bg-panel);
+            backdrop-filter: blur(10px);
+            padding: var(--spacing-lg);
+            border: var(--glass-border);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: var(--spacing-md);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        /* Form Styles for Address */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: var(--text-dim);
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--text-dim);
+            color: white;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* Order List Styles */
+        .order-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .order-status {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .order-products {
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-effects">
+        <div class="stars"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo"><a href="index.html">NEBULA<span class="highlight">.TECH</span></a></div>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link">首页</a>
+            <a href="products.html" class="nav-link">赛博装备</a>
+        </nav>
+        <div class="header-actions">
+            <!-- JS will populate this -->
+            <button class="icon-btn cart-btn">购物车 (0)</button>
+        </div>
+    </header>
+
+    <main class="profile-container">
+        <aside class="profile-sidebar">
+            <div class="user-card">
+                <div class="user-avatar" id="profile-avatar">U</div>
+                <h3 class="user-name" id="profile-name">Loading...</h3>
+                <div class="user-role">Netrunner</div>
+            </div>
+            <nav class="profile-nav">
+                <button class="active" onclick="showSection('orders')">我的订单</button>
+                <button onclick="showSection('address')">收货地址</button>
+                <button onclick="logout()" style="color: var(--accent); margin-top: 20px;">断开连接</button>
+            </nav>
+        </aside>
+
+        <div class="profile-content">
+            <!-- My Orders Section -->
+            <div id="orders-section" class="content-section active">
+                <h2>历史订单</h2>
+                <div id="orders-list">
+                    <p style="color: var(--text-dim);">暂无交易记录。</p>
+                </div>
+            </div>
+
+            <!-- Address Section -->
+            <div id="address-section" class="content-section">
+                <h2>配送坐标</h2>
+                <form id="address-form" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>收货人</label>
+                            <input type="text" id="addr-name" placeholder="姓名">
+                        </div>
+                        <div class="form-group">
+                            <label>联系方式</label>
+                            <input type="text" id="addr-phone" placeholder="联系电话">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>详细地址 (区域/单元)</label>
+                        <input type="text" id="addr-detail" placeholder="详细地址">
+                    </div>
+                    <button type="submit" class="btn btn-primary">更新坐标</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple Tab Logic inline for simplicity, or move to script.js
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.profile-nav button').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(sectionId + '-section').classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

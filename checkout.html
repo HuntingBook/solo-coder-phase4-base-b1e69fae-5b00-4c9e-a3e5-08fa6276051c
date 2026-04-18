@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>结算 | 星云科技</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .checkout-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .form-section {
+            background: var(--bg-panel);
+            backdrop-filter: blur(10px);
+            padding: var(--spacing-md);
+            border: var(--glass-border);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: var(--spacing-sm);
+            font-family: var(--font-heading);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: var(--text-dim);
+            margin-bottom: 5px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--text-dim);
+            color: white;
+            font-family: var(--font-body);
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        .order-summary {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .total-row {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-effects">
+        <div class="stars"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo"><a href="index.html">NEBULA<span class="highlight">.TECH</span></a></div>
+    </header>
+
+    <main class="checkout-container">
+        <h1>安全结算通道</h1>
+
+        <form id="checkout-form" novalidate>
+            <div class="form-section">
+                <h2>配送信息</h2>
+                <div class="form-group">
+                    <label>全名</label>
+                    <input type="text" id="checkout-name" required placeholder="例如: V. Silverhand">
+                </div>
+                <div class="form-group">
+                    <label>收货地址</label>
+                    <input type="text" id="checkout-address" required placeholder="居住舱段 / 街道地址">
+                </div>
+                <div class="form-group">
+                    <label>城市 / 区域</label>
+                    <input type="text" id="checkout-city" required value="不夜城">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>支付方式</h2>
+                <div class="form-group">
+                    <label>选择支付接口</label>
+                    <select>
+                        <option>量子信用 (Quantum Credit)</option>
+                        <option>神经链接转账 (Neural Link)</option>
+                        <option>加密货币 (EuroDollar)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>订单摘要</h2>
+                <div id="checkout-summary">
+                    <!-- Populated by JS -->
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">确认支付</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

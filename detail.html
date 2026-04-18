@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神经 I/O | 规格参数</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-lg);
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 80vh;
+            align-items: center;
+        }
+
+        /* 3D Viewer Area */
+        .product-viewer {
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.05) 0%, transparent 70%);
+            border: var(--glass-border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .floating-item {
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.2);
+            animation: float-slow 6s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .floating-item::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px dashed var(--secondary);
+            transform: rotate(4deg);
+            animation: pulse-border 2s infinite;
+        }
+
+        /* Info Panel */
+        .product-info {
+            padding: var(--spacing-md);
+            background: var(--bg-panel);
+            backdrop-filter: blur(10px);
+            border-left: 5px solid var(--primary);
+        }
+
+        .product-title {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .product-price {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: var(--spacing-md);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .description {
+            line-height: 1.6;
+            color: var(--text-dim);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .specs-list {
+            margin-bottom: var(--spacing-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-sm);
+        }
+
+        .specs-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .specs-list span {
+            color: var(--text-dim);
+        }
+
+        .action-row {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+
+        @keyframes float-slow {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateX(10deg) rotateY(10deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotateX(-10deg) rotateY(-5deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-effects">
+        <div class="stars"></div>
+        <div class="nebula-glow" style="background: radial-gradient(circle, rgba(188, 19, 254, 0.1), transparent 70%);">
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo"><a href="index.html">NEBULA<span class="highlight">.TECH</span></a></div>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link">首页</a>
+            <a href="products.html" class="nav-link active">赛博装备</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn">购物车 (1)</button>
+        </div>
+    </header>
+
+    <main class="detail-container">
+        <div class="product-viewer">
+            <div class="floating-item">
+                头显_V1
+            </div>
+            <!-- Decorative overlay elements -->
+            <div style="position: absolute; bottom: 20px; right: 20px; font-family: monospace; color: var(--primary);">
+                旋转轴: Y轴<br>
+                速度: 12ms
+            </div>
+        </div>
+
+        <div class="product-info">
+            <h1 class="product-title">神经 I/O 头显</h1>
+            <p class="product-price">¥ 24,999</p>
+
+            <p class="description">
+                具备超低延迟的直接神经接口能力。
+                兼容所有主流皮层植入体 (v2.0+)。
+                通过 8K 分辨率叠加层和实时威胁检测体验真实。
+            </p>
+
+            <ul class="specs-list">
+                <li><span>连接</span> 5G / 神经链路</li>
+                <li><span>电池</span> 48h 量子电池</li>
+                <li><span>重量</span> 240g</li>
+                <li><span>延迟</span> &lt; 1ms</li>
+            </ul>
+
+            <div class="action-row">
+                <button class="btn btn-primary" style="flex: 2;">添加到系统</button>
+                <button class="btn btn-secondary" style="flex: 1;">♡</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2077 星云科技 // 系统就绪</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 | 星云科技</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .cart-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+            min-height: 60vh;
+        }
+
+        .cart-header {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-panel);
+            backdrop-filter: blur(10px);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .cart-table th,
+        .cart-table td {
+            padding: var(--spacing-sm);
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-table th {
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .cart-table td {
+            color: var(--text-main);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            background: transparent;
+            border: 1px solid var(--text-dim);
+            color: var(--text-main);
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .summary-panel {
+            background: var(--bg-panel);
+            padding: var(--spacing-md);
+            backdrop-filter: blur(10px);
+            border: var(--glass-border);
+            text-align: right;
+        }
+
+        .total-price {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin: var(--spacing-sm) 0;
+            text-shadow: 0 0 10px var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-effects">
+        <div class="stars"></div>
+        <div class="nebula-glow" style="background: radial-gradient(circle, rgba(0, 240, 255, 0.1), transparent 70%);">
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo"><a href="index.html">NEBULA<span class="highlight">.TECH</span></a></div>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link">首页</a>
+            <a href="products.html" class="nav-link">赛博装备</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn cart-btn">购物车 (0)</button>
+        </div>
+    </header>
+
+    <main class="cart-container">
+        <h1 class="cart-header">系统购物车</h1>
+
+        <div id="cart-content">
+            <!-- Populated by JS -->
+            <p style="color: var(--text-dim); text-align: center;">正在加载模块...</p>
+        </div>
+
+        <div class="cart-actions" style="margin-top: 20px; display: flex; justify-content: space-between;">
+            <a href="products.html" class="btn btn-secondary">继续采购</a>
+            <button id="checkout-btn" class="btn btn-primary"
+                onclick="window.location.href='checkout.html'">系统结算</button>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2077 星云科技 // 系统就绪</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
